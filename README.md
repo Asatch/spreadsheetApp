@@ -23,3 +23,8 @@ This allows treating the spreadsheet as `outputs = f(inputs)`.
 ### Drilldown
 **Ctrl+D** on a cell containing a custom function call opens that function's spreadsheet in a new tab. This lets you inspect how a function works—see the inputs flow through, understand the calculation, debug issues. The computation becomes transparent rather than a black box.
 
+## License
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+This notice covers all files in this repository, except third-party material that carries its own license. The full text is in [LICENSE](LICENSE).

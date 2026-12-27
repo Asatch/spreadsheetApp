@@ -11,6 +11,11 @@ import { isViewerMode } from '../utils/appMode.js';
 import { createPopover } from '../utils/popover.js';
 import { createPersistenceDialog } from './persistence-dialog.js';
 import { INDICATOR_KEYS, isIndicatorEnabled, setIndicatorEnabled } from './indicator-keys.js';
+import { escapeHtml } from '../utils/htmlUtils.js';
+import thirdPartyNotices from '../../THIRD-PARTY-NOTICES.txt?raw';
+
+// Where people who receive the built app can get its source (MPL-2.0, section 3.2).
+const SOURCE_URL = 'https://github.com/Asatch/spreadsheetApp';
 
 /**
  * Header - Application branding and file operations
@@ -274,6 +279,14 @@ export function createHeader() {
           <h4 class="settings-section-title">Local Storage</h4>
           <p class="settings-section-desc">Clear all locally stored spreadsheets, functions, and manifests.</p>
           <button type="button" class="btn-action settings-clear-data">Clear All Local Data</button>
+        </div>
+        <div class="settings-section">
+          <h4 class="settings-section-title">Source and Licenses</h4>
+          <p class="settings-section-desc">This app is open source under the <a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener">Mozilla Public License 2.0</a>. Get the <a href="${SOURCE_URL}" target="_blank" rel="noopener">source code on GitHub</a>.</p>
+          <details class="settings-notices">
+            <summary>Third-party licenses</summary>
+            <pre>${escapeHtml(thirdPartyNotices)}</pre>
+          </details>
         </div>
       </div>`, handleSettingsClose);
 
